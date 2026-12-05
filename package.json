@@ -10,10 +10,10 @@
     "clean": "turbo clean"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.9",
-    "@types/node": "^25.5.0",
-    "tsdown": "^0.21.0",
-    "turbo": "^2.8.21",
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "tsdown": "^0.23.8",
+    "turbo": "^2.11.13",
     "typescript": "^5.5.0"
   },
   "engines": {
