@@ -1,22 +1,29 @@
-import { tool } from "@openai/agents";
+import { ModelBehaviorError, tool } from "@openai/agents";
 import { NeurophicError } from "neurophic";
 import { z } from "zod";
 import type { NeurophicToolOptions } from "./types";
 
 const isoDate = () => z.iso.datetime({ offset: true }).or(z.iso.date());
 
-const unavailable = (error: unknown) =>
-	error instanceof NeurophicError
-		? `Memory is unavailable right now: ${error.message}`
-		: "Memory is unavailable right now.";
+const toolError = (error: unknown) => {
+	if (error instanceof ModelBehaviorError) {
+		return `Invalid arguments: ${error.message}`;
+	}
+	if (error instanceof NeurophicError) {
+		if (error.code === "VALIDATION_ERROR") {
+			return `Invalid arguments: ${error.message}`;
+		}
+		return `Memory is unavailable right now: ${error.message}`;
+	}
+	return "Memory is unavailable right now.";
+};
 
 export function createTools(options: NeurophicToolOptions) {
 	const { client, identifier, name, search } = options;
 
 	const remember = tool({
 		name: "remember",
-		description:
-			"Store something worth remembering about the user in long-term memory. Writes are queued, not stored instantly.",
+		description: "Store information in long-term memory. Writes are queued, not stored instantly.",
 		parameters: z.object({
 			content: z.string().min(1).max(10_000).describe("The information to remember"),
 		}),
@@ -24,13 +31,12 @@ export function createTools(options: NeurophicToolOptions) {
 			const { id, status } = await client.ingest({ identifier, name, content });
 			return { success: true, id, status };
 		},
-		errorFunction: (_context, error) => unavailable(error),
+		errorFunction: (_context, error) => toolError(error),
 	});
 
 	const recall = tool({
 		name: "recall",
-		description:
-			"Search the user's long-term memory for relevant information, returned as markdown.",
+		description: "Search long-term memory for relevant information, returned as markdown.",
 		parameters: z.object({
 			query: z.string().min(1).max(2000).describe("What to search for"),
 			goal: z
@@ -64,7 +70,7 @@ export function createTools(options: NeurophicToolOptions) {
 			});
 			return result;
 		},
-		errorFunction: (_context, error) => unavailable(error),
+		errorFunction: (_context, error) => toolError(error),
 	});
 
 	return { remember, recall };
