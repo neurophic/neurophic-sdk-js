@@ -8,6 +8,8 @@
 npm install neurophic @neurophic/ai-sdk ai zod
 ```
 
+Needs `ai` 7 and Node 22 or later.
+
 ## Usage
 
 ```typescript
@@ -58,16 +60,22 @@ Parameters:
 
 ## withContext
 
-Returns a system prompt with the relevant memories appended, for when you want memory in front of the model on every turn without giving it a tool. Takes `query`, an optional `system` and `template`, and the same `roles`, `sources` and `rerank` as above.
+Returns your instructions with the relevant memories appended, for when you want memory in front of the model on every turn without giving it a tool. Takes `query`, optional `instructions` and `template`, and the same `roles`, `sources` and `rerank` as above.
 
 ```typescript
 import { withContext } from "@neurophic/ai-sdk";
 
-const system = await withContext(client, {
+const instructions = await withContext(client, {
   identifier: "user-123",
   query: userMessage,
-  system: "You are a travel assistant.",
+  instructions: "You are a travel assistant.",
   sources: true,
+});
+
+const result = streamText({
+  model: openai("gpt-4o"),
+  instructions,
+  messages: [{ role: "user", content: userMessage }],
 });
 ```
 

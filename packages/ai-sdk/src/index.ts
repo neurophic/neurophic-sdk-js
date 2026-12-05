@@ -1,4 +1,12 @@
 export { withContext } from "./context";
 export { createTools } from "./tools";
 
-export type { NeurophicToolOptions, SearchOptions, WithContextOptions } from "./types";
+export type {
+	NeurophicToolOptions,
+	NeurophicTools,
+	RecallInput,
+	RememberInput,
+	RememberOutput,
+	SearchOptions,
+	WithContextOptions,
+} from "./types";

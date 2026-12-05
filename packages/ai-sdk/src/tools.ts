@@ -1,10 +1,11 @@
 import { tool } from "ai";
+import type { RetrieveResponse } from "neurophic";
 import { z } from "zod";
-import type { NeurophicToolOptions } from "./types";
+import type { NeurophicToolOptions, NeurophicTools, RememberOutput } from "./types";
 
 const isoDate = () => z.iso.datetime({ offset: true }).or(z.iso.date());
 
-export function createTools(options: NeurophicToolOptions) {
+export function createTools(options: NeurophicToolOptions): NeurophicTools {
 	const { client, identifier, name, search } = options;
 
 	const remember = tool({
@@ -12,7 +13,7 @@ export function createTools(options: NeurophicToolOptions) {
 		inputSchema: z.object({
 			content: z.string().min(1).max(10_000).describe("The information to remember"),
 		}),
-		execute: async ({ content }) => {
+		execute: async ({ content }): Promise<RememberOutput> => {
 			const { id, status } = await client.ingest({ identifier, name, content });
 			return { success: true, id, status };
 		},
@@ -37,7 +38,7 @@ export function createTools(options: NeurophicToolOptions) {
 				.optional()
 				.describe("Maximum number of results (default 10)"),
 		}),
-		execute: async ({ query, goal, since, until, limit }) => {
+		execute: async ({ query, goal, since, until, limit }): Promise<RetrieveResponse> => {
 			return client.retrieve({ identifier, query, goal, since, until, limit, ...search });
 		},
 	});
