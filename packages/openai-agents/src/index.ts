@@ -1,9 +1,7 @@
-export { DEFAULT_TEMPLATE, withContext } from "./context";
-export { createContextFilter, latestUserText } from "./filter";
+export { DEFAULT_TEMPLATE, MAX_QUERY_LENGTH, withContext } from "./context";
 export { createTools } from "./tools";
 
 export type {
-	ContextFilterOptions,
 	ContextTemplate,
 	NeurophicToolOptions,
 	SearchOptions,

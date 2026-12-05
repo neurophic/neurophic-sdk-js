@@ -63,26 +63,6 @@ Optional parameters are nullable rather than optional because the Agents SDK use
 
 If a memory call fails, the model is told that memory is unavailable and the run carries on.
 
-## createContextFilter
-
-Puts the memories relevant to the latest user message in front of the model on every turn, with no tool call. It is a `callModelInputFilter`: pass it to `run()` or to a `Runner`.
-
-```typescript
-import { Agent, run } from "@openai/agents";
-import { createContextFilter } from "@neurophic/openai-agents";
-
-const agent = new Agent({
-  name: "Travel assistant",
-  instructions: "You are a travel assistant.",
-});
-
-const result = await run(agent, "Can you find me a flight to Lisbon next month?", {
-  callModelInputFilter: createContextFilter(client, { identifier: "user-123" }),
-});
-```
-
-Takes `identifier`, an optional `template`, and the same `roles`, `sources` and `rerank` as above. Turns with no user message, and turns where memory is empty or unavailable, reach the model unchanged.
-
 ## withContext
 
 Returns instructions with the relevant memories appended, for when you build the instructions yourself.

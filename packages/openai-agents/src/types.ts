@@ -21,8 +21,3 @@ export interface WithContextOptions extends SearchOptions {
 	instructions?: string;
 	template?: ContextTemplate;
 }
-
-export interface ContextFilterOptions extends SearchOptions {
-	identifier: string;
-	template?: ContextTemplate;
-}
