@@ -1,0 +1,66 @@
+{
+  "name": "@neurophic/mastra",
+  "version": "0.1.0",
+  "description": "Neurophic memory for Mastra agents: tools and instructions with context",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@mastra/core": ">=1.87.0 <2.0.0",
+    "neurophic": "workspace:^",
+    "zod": ">=4.0.0"
+  },
+  "devDependencies": {
+    "@mastra/core": "^1.87.0",
+    "@types/node": "^26.6.11",
+    "ai": "^7.1.1",
+    "neurophic": "workspace:^",
+    "tsdown": "^0.23.8",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neurophic/neurophic-sdk-js.git",
+    "directory": "packages/mastra"
+  },
+  "homepage": "https://neurophic.ai/docs/integrations/mastra",
+  "keywords": [
+    "neurophic",
+    "memory",
+    "ai",
+    "agents",
+    "mastra"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}
