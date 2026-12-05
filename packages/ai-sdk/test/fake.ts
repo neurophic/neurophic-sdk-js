@@ -27,5 +27,4 @@ export function fakeClient(
 	return { client: client as unknown as Neurophic, calls };
 }
 
-/** The options the AI SDK passes to a tool's execute. */
-export const callOptions = { toolCallId: "call_1", messages: [] };
+export const callOptions = { toolCallId: "call_1", messages: [], context: {} };

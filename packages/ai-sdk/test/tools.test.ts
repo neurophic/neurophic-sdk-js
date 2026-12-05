@@ -1,3 +1,4 @@
+import type { ToolSet } from "ai";
 import { describe, expect, it } from "vitest";
 import { createTools } from "../src/index";
 import { callOptions, fakeClient } from "./fake";
@@ -54,6 +55,13 @@ describe("createTools", () => {
 			},
 		]);
 		expect(output).toEqual({ result: "## Memories\n\nPrefers oat milk." });
+	});
+
+	it("is usable as a whole tool set", () => {
+		const { client } = fakeClient();
+		const tools: ToolSet = createTools({ client, identifier: "user-1" });
+
+		expect(Object.keys(tools).sort()).toEqual(["recall", "remember"]);
 	});
 
 	it("describes both tools for the model", () => {

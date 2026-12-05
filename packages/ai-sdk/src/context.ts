@@ -1,16 +1,16 @@
 import type { Neurophic } from "neurophic";
 import type { WithContextOptions } from "./types";
 
-const DEFAULT_TEMPLATE = (context: string, system?: string) => {
+const DEFAULT_TEMPLATE = (context: string, instructions?: string) => {
 	const contextBlock = `## Context from memory\n${context}`;
-	return system ? `${system}\n\n${contextBlock}` : contextBlock;
+	return instructions ? `${instructions}\n\n${contextBlock}` : contextBlock;
 };
 
 export async function withContext(client: Neurophic, options: WithContextOptions): Promise<string> {
 	const {
 		identifier,
 		query,
-		system,
+		instructions,
 		template = DEFAULT_TEMPLATE,
 		roles,
 		sources,
@@ -21,12 +21,12 @@ export async function withContext(client: Neurophic, options: WithContextOptions
 	try {
 		({ result } = await client.context({ identifier, query, roles, sources, rerank }));
 	} catch {
-		return system ?? "";
+		return instructions ?? "";
 	}
 
 	if (!result) {
-		return system ?? "";
+		return instructions ?? "";
 	}
 
-	return template(result, system);
+	return template(result, instructions);
 }
