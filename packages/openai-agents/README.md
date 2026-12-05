@@ -65,7 +65,7 @@ If a memory call fails, the model is told that memory is unavailable and the run
 
 ## withContext
 
-Returns instructions with the relevant memories appended, for when you build the instructions yourself.
+Returns instructions with the relevant memories appended, for when you build the instructions yourself. Call it with the latest user message once per turn, then build the agent with the result.
 
 ```typescript
 import { withContext } from "@neurophic/openai-agents";

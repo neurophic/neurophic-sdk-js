@@ -125,4 +125,66 @@ describe("createTools", () => {
 		expect(calls.map((call) => call.method)).toEqual(["retrieve"]);
 		expect(result.finalOutput).toBe("Oat milk, as usual.");
 	});
+
+	it("reports the model's own bad arguments as such, without calling the API", async () => {
+		const { client, calls } = fakeClient();
+		const { recall } = createTools({ client, identifier: "user-1" });
+		const model = new ScriptedModel([
+			[
+				functionCall(
+					"recall",
+					{ query: "coffee", goal: null, since: null, until: null, limit: 50 },
+					{ callId: "c1" },
+				),
+			],
+			[assistantMessage("Let me try again.")],
+		]);
+		const agent = new Agent({ name: "Barista", tools: [recall], model });
+
+		const result = await new Runner({ tracingDisabled: true }).run(agent, "My usual?");
+
+		const output = result.newItems.find((item) => item.type === "tool_call_output_item");
+		expect(String(output?.output)).toMatch(/^Invalid arguments: /);
+		expect(calls).toEqual([]);
+	});
+
+	it("reports an API validation error as bad arguments", async () => {
+		const { client } = fakeClient({
+			retrieve: async () => {
+				throw new NeurophicError(400, {
+					error: { code: "VALIDATION_ERROR", message: "since must be a date" },
+				});
+			},
+		});
+		const { recall } = createTools({ client, identifier: "user-1" });
+
+		const output = await invoke(recall, {
+			query: "coffee",
+			goal: null,
+			since: null,
+			until: null,
+			limit: null,
+		});
+
+		expect(output).toBe("Invalid arguments: since must be a date");
+	});
+
+	it("reports an unexpected error without detail", async () => {
+		const { client } = fakeClient({
+			retrieve: async () => {
+				throw new Error("boom");
+			},
+		});
+		const { recall } = createTools({ client, identifier: "user-1" });
+
+		const output = await invoke(recall, {
+			query: "coffee",
+			goal: null,
+			since: null,
+			until: null,
+			limit: null,
+		});
+
+		expect(output).toBe("Memory is unavailable right now.");
+	});
 });
