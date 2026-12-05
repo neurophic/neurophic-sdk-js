@@ -8,6 +8,7 @@ TypeScript SDK for the [Neurophic](https://neurophic.ai) memory API.
 | --- | --- |
 | [`neurophic`](./packages/neurophic) | Core REST client |
 | [`@neurophic/ai-sdk`](./packages/ai-sdk) | Vercel AI SDK tools |
+| [`@neurophic/openai-agents`](./packages/openai-agents) | OpenAI Agents SDK tools and context |
 
 ## Quick Start
 
@@ -58,6 +59,29 @@ const result = streamText({
   tools: { remember, recall },
   messages: [{ role: "user", content: "Remember that I love hiking" }],
 });
+```
+
+### With the OpenAI Agents SDK
+
+```bash
+npm install neurophic @neurophic/openai-agents @openai/agents zod
+```
+
+```typescript
+import { Agent, run } from "@openai/agents";
+import { createTools } from "@neurophic/openai-agents";
+import { Neurophic } from "neurophic";
+
+const client = new Neurophic({ apiKey: "nph_xxx" });
+const { remember, recall } = createTools({ client, identifier: "user-123" });
+
+const agent = new Agent({
+  name: "Assistant",
+  instructions: "Use recall before answering and remember what the user shares.",
+  tools: [remember, recall],
+});
+
+const result = await run(agent, "Remember that I love hiking");
 ```
 
 ## Development
