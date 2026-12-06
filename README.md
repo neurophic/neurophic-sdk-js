@@ -9,6 +9,7 @@ TypeScript SDK for the [Neurophic](https://neurophic.ai) memory API.
 | [`neurophic`](./packages/neurophic) | Core REST client |
 | [`@neurophic/ai-sdk`](./packages/ai-sdk) | Vercel AI SDK tools |
 | [`@neurophic/openai-agents`](./packages/openai-agents) | OpenAI Agents SDK tools and context |
+| [`@neurophic/mastra`](./packages/mastra) | Mastra tools and instructions with memory |
 
 ## Quick Start
 
